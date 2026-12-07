@@ -1,0 +1,40 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "run_python_code",
+      "description": "Execute Python in the persistent sandbox. Variables and functions persist between calls. Use print() to inspect results, call the MCP functions documented in the sandbox manual, and final_answer(value) to submit a solution.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Python source code to execute in the sandbox."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "final_answer",
+      "description": "Stops the generation loop and submits the final code solution or patch.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The final code solution or git patch addressing the user request."
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  }
+]

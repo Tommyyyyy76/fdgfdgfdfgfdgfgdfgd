@@ -1,0 +1,28 @@
+[project]
+name = "agent-smith"
+version = "0.1.0"
+description = "Agent Smith MCP Project"
+readme = "README.md"
+requires-python = ">=3.10.0, <3.11"
+dependencies = [
+    "mcp<2",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.28.1",
+    "pydantic>=2.14.1",
+    "openai>=3.39.0",
+    "flake8>=7.4.1",
+]
+
+[project.scripts]
+sandbox = "sandbox.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0", "setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+py-modules = ["model", "AVAILABLE_TOOLS", "mcp_tools_mbpp", "mcp_tools_swebench"]
+
